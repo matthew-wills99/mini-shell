@@ -41,7 +41,10 @@ char** tokenize(char* in) {
 
         while (*r != '\0') {
             if (state == NORMAL) {
-                if (*r == '\'') {
+                if (*r == '#' && w == tokens[count - 1]) {
+                    break;
+                }
+                else if (*r == '\'') {
                     state = SINGLE_QUOTE;
                 }
                 else if (*r == '"') {
@@ -87,6 +90,11 @@ char** tokenize(char* in) {
             fprintf(stderr, "syntax error: unterminated quote\n");
             free(tokens);
             return NULL;
+        }
+
+        if (*r == '#') {
+            *w = '\0';
+            break;
         }
 
         if (*r != '\0') r++;
